@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#061b35">
+    <meta name="description" content="COBALT PERISCOPE — A Journey Beneath the Blue.">
+    <title>COBALT PERISCOPE — A Journey Beneath the Blue</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Cobalt Periscope game">
+      <div class="ocean-scene" aria-hidden="true">
+        <div class="ocean-glow"></div>
+        <div class="sunbeam sunbeam--one"></div>
+        <div class="sunbeam sunbeam--two"></div>
+        <div class="bubble bubble--one"></div>
+        <div class="bubble bubble--two"></div>
+        <div class="bubble bubble--three"></div>
+        <div class="distant-fish fish--one"></div>
+        <div class="distant-fish fish--two"></div>
+        <div class="seafloor"></div>
+        <div class="kelp kelp--one"></div>
+        <div class="kelp kelp--two"></div>
+        <div class="kelp kelp--three"></div>
+      </div>
+
+      <header class="topbar">
+        <a class="brand-mark" href="#main-menu" aria-label="Cobalt Periscope home">
+          <span class="brand-mark__icon" aria-hidden="true">CP</span>
+          <span class="brand-mark__name">Cobalt<br>Periscope</span>
+        </a>
+        <p class="topbar__coordinates"><span class="status-dot"></span> FIELD STATION 07 <span aria-hidden="true">/</span> 34° 12′ N</p>
+        <div class="topbar__depth" aria-label="Current depth: 120 meters">
+          <span class="depth-label">DEPTH</span>
+          <span class="depth-value">120<span>m</span></span>
+        </div>
+      </header>
+
+      <section class="screen screen--menu" id="main-menu" aria-labelledby="game-title">
+        <div class="menu-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> AN UNDERSEA PUZZLE ADVENTURE</p>
+          <h1 id="game-title">COBALT<br><span>PERISCOPE</span></h1>
+          <p class="subtitle">A Journey Beneath the Blue</p>
+          <p class="menu-intro">The deep is full of secrets. Chart a course through forgotten waters, follow the signals, and discover what waits below.</p>
+          <nav class="menu-actions" aria-label="Main menu">
+            <button class="button button--primary" type="button" data-screen="gameplay">
+              <span class="button-icon" aria-hidden="true">▶</span> START GAME
+            </button>
+            <button class="button button--secondary" type="button" data-screen="how-to-play">HOW TO PLAY</button>
+            <button class="button button--text" type="button" data-screen="level-select">LEVEL SELECT <span aria-hidden="true">↗</span></button>
+          </nav>
+          <p class="menu-footnote"><span aria-hidden="true">✦</span> YOUR EXPEDITION BEGINS HERE</p>
+        </div>
+
+        <div class="submarine-stage" role="img" aria-label="A cobalt-blue research submarine drifting through the deep ocean">
+          <div class="submarine-caption"><span class="caption-rule"></span><span>THE <b>NAUTILUS</b><br>DEEP-SEA RESEARCH VESSEL</span></div>
+          <div class="submarine">
+            <div class="submarine-periscope"><span></span></div>
+            <div class="submarine-fin submarine-fin--top"></div>
+            <div class="submarine-body">
+              <div class="submarine-nose"></div>
+              <div class="submarine-rivet rivet--one"></div>
+              <div class="submarine-rivet rivet--two"></div>
+              <div class="submarine-window window--one"><span></span></div>
+              <div class="submarine-window window--two"><span></span></div>
+              <div class="submarine-window window--three"><span></span></div>
+              <div class="submarine-stripe"></div>
+              <div class="submarine-insignia">CP<span>07</span></div>
+              <div class="submarine-highlight"></div>
+            </div>
+            <div class="submarine-fin submarine-fin--bottom"></div>
+            <div class="submarine-tail"><i></i><i></i></div>
+            <div class="submarine-propeller"></div>
+            <div class="submarine-wake"></div>
+          </div>
+          <div class="sonar-ring sonar-ring--one"></div>
+          <div class="sonar-ring sonar-ring--two"></div>
+          <span class="stage-label stage-label--left">N 34° 12′ 08″<br>W 121° 48′ 32″</span>
+          <span class="stage-label stage-label--right">SONAR ACTIVE<br><i></i> SCANNING</span>
+        </div>
+      </section>
+
+      <section class="screen screen--panel" id="level-select" aria-labelledby="level-title" hidden>
+        <div class="panel-card">
+          <p class="eyebrow"><span class="eyebrow-line"></span> CHOOSE YOUR DESTINATION</p>
+          <h2 id="level-title">LEVEL SELECT</h2>
+          <p class="panel-lead">Pick a region to begin your expedition.</p>
+          <div class="level-grid">
+            <button class="level-card level-card--available" type="button" data-screen="gameplay">
+              <span class="level-card__number">01</span><span class="level-card__icon" aria-hidden="true">〰</span>
+              <span class="level-card__name">THE BLUE SHELF</span><span class="level-card__detail">SHALLOW WATERS · AVAILABLE</span>
+            </button>
+            <button class="level-card" type="button" disabled>
+              <span class="level-card__number">02</span><span class="level-card__icon" aria-hidden="true">◌</span>
+              <span class="level-card__name">SUNKEN GARDEN</span><span class="level-card__detail">COMING SOON</span>
+            </button>
+            <button class="level-card" type="button" disabled>
+              <span class="level-card__number">03</span><span class="level-card__icon" aria-hidden="true">◇</span>
+              <span class="level-card__name">THE ABYSSAL PLAIN</span><span class="level-card__detail">COMING SOON</span>
+            </button>
+          </div>
+          <button class="button button--text back-button" type="button" data-screen="main-menu"><span aria-hidden="true">←</span> BACK TO MENU</button>
+        </div>
+      </section>
+
+      <section class="screen screen--panel" id="how-to-play" aria-labelledby="how-to-title" hidden>
+        <div class="panel-card instructions-card">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR FIELD GUIDE</p>
+          <h2 id="how-to-title">HOW TO PLAY</h2>
+          <p class="panel-lead">A few things to know before you dive in.</p>
+          <ul class="guide-list">
+            <li><span class="guide-icon" aria-hidden="true">⌖</span><span><b>Explore carefully</b><small>Navigate the seafloor and keep an eye out for clues.</small></span></li>
+            <li><span class="guide-icon" aria-hidden="true">◉</span><span><b>Read your instruments</b><small>Your onboard displays help you track the expedition.</small></span></li>
+            <li><span class="guide-icon" aria-hidden="true">⌁</span><span><b>Listen to the radio</b><small>Incoming messages may point you toward your next discovery.</small></span></li>
+          </ul>
+          <button class="button button--text back-button" type="button" data-screen="main-menu"><span aria-hidden="true">←</span> BACK TO MENU</button>
+        </div>
+      </section>
+
+      <section class="screen screen--game" id="gameplay" aria-labelledby="mission-title" hidden>
+        <div class="game-layout">
+          <header class="game-hud">
+            <div class="hud-mission"><span class="hud-label">CURRENT EXPEDITION</span><h2 id="mission-title">THE BLUE SHELF</h2></div>
+            <div class="hud-instrument"><span class="hud-label">DEPTH</span><b>120 <small>m</small></b></div>
+            <div class="hud-instrument"><span class="hud-label">HULL</span><b class="hull-status"><span></span> NOMINAL</b></div>
+            <button class="icon-button" type="button" data-screen="pause-screen" aria-label="Pause expedition">Ⅱ</button>
+          </header>
+          <div class="gameplay-container" aria-label="Gameplay area">
+            <div class="gameplay-skyline" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="gameplay-placeholder">
+              <span class="placeholder-crosshair" aria-hidden="true">+</span>
+              <p>EXPEDITION AREA</p>
+              <small>Your underwater adventure will appear here.</small>
+            </div>
+            <div class="gameplay-seafloor" aria-hidden="true"></div>
+          </div>
+          <div class="game-bottom">
+            <aside class="objective-panel" aria-labelledby="objective-title">
+              <p class="hud-label" id="objective-title">MISSION OBJECTIVE</p>
+              <p>Investigate the unusual sonar signal.</p>
+              <span class="objective-progress"><i></i></span><small>0 / 3 CLUES FOUND</small>
+            </aside>
+            <aside class="radio-panel" aria-labelledby="radio-title" aria-live="polite">
+              <div class="radio-heading"><span class="radio-indicator"></span><p class="hud-label" id="radio-title">INCOMING TRANSMISSION</p></div>
+              <p class="radio-message">“Nautilus, this is Control. We’re picking up a curious signal just beyond the shelf. Take a look and keep us posted.”</p>
+              <span class="radio-source">— CONTROL <span>·</span> 00:01</span>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen--overlay" id="pause-screen" aria-labelledby="pause-title" hidden>
+        <div class="overlay-card">
+          <p class="eyebrow"><span class="eyebrow-line"></span> EXPEDITION ON HOLD</p>
+          <h2 id="pause-title">PAUSED</h2>
+          <p class="panel-lead">Take a moment, captain.</p>
+          <button class="button button--primary" type="button" data-screen="gameplay">RESUME EXPEDITION</button>
+          <button class="button button--text" type="button" data-screen="main-menu">RETURN TO MENU</button>
+        </div>
+      </section>
+
+      <section class="screen screen--overlay" id="victory-screen" aria-labelledby="victory-title" hidden>
+        <div class="overlay-card">
+          <p class="eyebrow"><span class="eyebrow-line"></span> EXPEDITION COMPLETE</p>
+          <h2 id="victory-title">WELL<br>DISCOVERED.</h2>
+          <p class="panel-lead">The ocean has shared one of its secrets.</p>
+          <button class="button button--primary" type="button" data-screen="level-select">CONTINUE EXPLORING</button>
+          <button class="button button--text" type="button" data-screen="main-menu">RETURN TO MENU</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2025 COBALT PERISCOPE</span>
+        <span class="footer-center"><i></i> DEEP OCEAN SYSTEMS ONLINE</span>
+        <span>BUILT FOR THE CURIOUS <b>✦</b></span>
+      </footer>
+    </main>
+  </body>
+</html>
