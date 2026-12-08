@@ -119,9 +119,10 @@
           <h2 id="how-to-title">HOW TO PLAY</h2>
           <p class="panel-lead">A few things to know before you dive in.</p>
           <ul class="guide-list">
-            <li><span class="guide-icon" aria-hidden="true">⌖</span><span><b>Explore carefully</b><small>Navigate the seafloor and keep an eye out for clues.</small></span></li>
+            <li><span class="guide-icon" aria-hidden="true">⌖</span><span><b>Explore carefully</b><small>Use W/S or ↑/↓ to thrust forward and reverse through the seafloor.</small></span></li>
             <li><span class="guide-icon" aria-hidden="true">◉</span><span><b>Read your instruments</b><small>Your onboard displays help you track the expedition.</small></span></li>
             <li><span class="guide-icon" aria-hidden="true">⌁</span><span><b>Listen to the radio</b><small>Incoming messages may point you toward your next discovery.</small></span></li>
+            <li><span class="guide-icon" aria-hidden="true">◎</span><span><b>Aim and scan</b><small>Hold A/D or ←/→ to turn the periscope. Press Space to toggle scanning; thrust is reduced while the scanner is active.</small></span></li>
           </ul>
           <button class="button button--text back-button" type="button" data-screen="main-menu"><span aria-hidden="true">←</span> BACK TO MENU</button>
         </div>
@@ -135,6 +136,11 @@
             <div class="hud-instrument"><span class="hud-label">PHASE</span><b class="hud-phase">SIGNAL TRACE</b></div>
             <div class="hud-instrument"><span class="hud-label">MOVES</span><b class="hud-moves">00</b></div>
             <div class="hud-instrument"><span class="hud-label">HULL</span><b class="hull-status"><span></span> NOMINAL</b></div>
+            <div class="hud-instrument periscope-readout">
+              <span class="hud-label">PERISCOPE</span>
+              <b id="periscope-direction">0° · FORWARD</b>
+              <small id="periscope-status" role="status" aria-live="polite">STANDBY</small>
+            </div>
             <button class="icon-button" type="button" data-screen="pause-screen" aria-label="Pause expedition">Ⅱ</button>
           </header>
           <div class="gameplay-container" aria-label="Gameplay area">
@@ -142,7 +148,31 @@
             <div class="gameplay-placeholder">
               <span class="placeholder-crosshair" aria-hidden="true">+</span>
               <p>EXPEDITION AREA</p>
-              <small>Your underwater adventure will appear here.</small>
+              <small>W/S or ↑/↓ thrust · A/D or ←/→ aim · SPACE scan</small>
+            </div>
+            <div class="play-submarine" id="player-submarine" role="img" aria-label="Nautilus research submarine">
+              <div class="play-submarine__scan" aria-hidden="true">
+                <span class="play-submarine__scan-circle"></span>
+                <span class="play-submarine__scan-beam"></span>
+              </div>
+              <div class="play-submarine__periscope" aria-hidden="true">
+                <span class="play-submarine__periscope-arm"></span>
+                <i class="play-submarine__periscope-eye"></i>
+              </div>
+              <div class="play-submarine__hull" aria-hidden="true">
+                <span class="play-submarine__window"></span>
+                <span class="play-submarine__window"></span>
+                <span class="play-submarine__window"></span>
+                <span class="play-submarine__fin"></span>
+                <span class="play-submarine__wake"></span>
+              </div>
+            </div>
+            <div class="touch-controls" role="group" aria-label="Submarine touch controls">
+              <button type="button" data-hold="reverse" aria-label="Reverse thrust">REV</button>
+              <button type="button" data-hold="aim-left" aria-label="Aim periscope left">◀</button>
+              <button type="button" class="touch-scan" aria-label="Toggle periscope scan" aria-pressed="false">SCAN</button>
+              <button type="button" data-hold="aim-right" aria-label="Aim periscope right">▶</button>
+              <button type="button" data-hold="forward" aria-label="Forward thrust">THRUST</button>
             </div>
             <div class="gameplay-seafloor" aria-hidden="true"></div>
           </div>
