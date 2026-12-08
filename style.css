@@ -956,3 +956,336 @@ h1 span {
     animation: none !important;
   }
 }
+
+/* Campaign and puzzle field */
+.level-grid { align-items: stretch; }
+.level-card {
+  display: flex;
+  min-width: 0;
+  min-height: 236px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  cursor: default;
+}
+.level-card--locked { opacity: .48; filter: saturate(.55); }
+.level-card--locked::after {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+  content: "LOCKED";
+  color: #85a0ad;
+  font: 8px "Consolas", "Courier New", monospace;
+  letter-spacing: .14em;
+}
+.level-card--unlocked { color: #d7f5fa; }
+.level-card__progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin: 12px 0;
+  overflow: hidden;
+  background: rgba(144, 198, 214, .18);
+}
+.level-card__progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #55cbe9, #9cf0e0);
+  box-shadow: 0 0 8px rgba(89, 217, 240, .5);
+}
+.level-card__actions { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+.level-card__actions button {
+  min-height: 32px;
+  width: 100%;
+  border: 1px solid rgba(128, 212, 233, .35);
+  color: #bdeaf3;
+  background: rgba(4, 27, 47, .64);
+  cursor: pointer;
+  font: 700 8px "Consolas", "Courier New", monospace;
+  letter-spacing: .1em;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+.level-card__actions .level-card__start { color: #09263c; background: #79d8e9; }
+.level-card__actions button:hover:not(:disabled) { border-color: #9af0f6; color: #effeff; background: rgba(31, 111, 145, .72); }
+.level-card__actions .level-card__start:hover:not(:disabled) { color: #061d32; background: #a6eff4; }
+.level-card__actions button:disabled { cursor: not-allowed; opacity: .55; }
+.level-card__name { margin: 0 0 7px; color: #e6faff; font-size: 12px; }
+.level-card__detail { min-height: 24px; color: #98bfcd; font-size: 7px; line-height: 1.6; }
+.level-card__number { z-index: 1; }
+.level-card__icon { top: 34px; font-size: 44px; }
+.level-card--kelp { background: linear-gradient(180deg, transparent, rgba(5, 24, 42, .94)), radial-gradient(ellipse at 70% 32%, rgba(81, 182, 150, .24), transparent 46%), linear-gradient(140deg, #174c58, #0a2946); }
+.level-card--wreck { background: linear-gradient(180deg, transparent, rgba(5, 24, 42, .94)), radial-gradient(ellipse at 70% 32%, rgba(173, 180, 193, .18), transparent 46%), linear-gradient(140deg, #345066, #0a2946); }
+.level-card--trench { background: linear-gradient(180deg, transparent, rgba(5, 24, 42, .96)), radial-gradient(ellipse at 70% 32%, rgba(130, 113, 207, .2), transparent 46%), linear-gradient(140deg, #283c71, #081b38); }
+.level-card--ascent { background: linear-gradient(180deg, transparent, rgba(5, 24, 42, .95)), radial-gradient(ellipse at 70% 32%, rgba(220, 166, 97, .17), transparent 46%), linear-gradient(140deg, #4b5364, #102d4a); }
+
+.game-hud { flex-wrap: nowrap; }
+.hud-mission h2 { text-transform: uppercase; }
+.hud-energy .meter {
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 5px;
+  overflow: hidden;
+  background: rgba(113, 163, 183, .24);
+}
+.hud-energy .meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #37aee1, #71e9e1);
+  box-shadow: 0 0 8px rgba(78, 201, 237, .42);
+  transition: width .16s linear;
+}
+.energy-critical .hud-energy .meter i { background: #f0ad6b; }
+.hull-status--damaged { color: #ffbe78 !important; }
+.hud-score b { color: #9ce8dc; font: 700 11px "Consolas", "Courier New", monospace; }
+.restart-control { color: #b4e6f0; font-size: 18px; }
+
+.gameplay-container {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(26, 107, 151, .35), transparent 62%),
+    linear-gradient(180deg, #0b3859, #092b49 70%, #071d32);
+}
+.gameplay-placeholder {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 50%;
+  max-width: min(460px, 74%);
+  padding: 8px 14px;
+  border: 1px solid rgba(122, 199, 222, .18);
+  background: rgba(3, 25, 45, .55);
+  opacity: .88;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.gameplay-placeholder .placeholder-crosshair { display: none; }
+.gameplay-placeholder p { margin: 0 0 3px; font-size: 8px; }
+.gameplay-placeholder small { font-size: 9px; }
+.game-world { position: absolute; z-index: 2; inset: 0; overflow: hidden; }
+.world-objects { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.gameplay-seafloor { z-index: 0; pointer-events: none; }
+.safe-corridor {
+  position: absolute;
+  top: 50%;
+  left: 7%;
+  width: 78%;
+  height: 3px;
+  opacity: 0;
+  background: repeating-linear-gradient(90deg, rgba(81, 220, 238, .9) 0 3px, transparent 3px 15px);
+  box-shadow: 0 0 12px rgba(54, 203, 235, .45);
+  transform: translateY(-50%);
+  transition: opacity .55s ease;
+}
+.safe-corridor::before {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 100%;
+  height: 17px;
+  content: "";
+  background: linear-gradient(90deg, rgba(49, 194, 225, .18), transparent);
+  filter: blur(7px);
+}
+.safe-corridor.is-revealed { opacity: .72; animation: current-flow 2.4s linear infinite; }
+
+.world-object {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  filter: blur(3px);
+  transform: translate(-50%, -50%) scale(.78);
+  transition: opacity .3s ease, filter .3s ease, transform .3s ease;
+}
+.world-object.is-revealed {
+  opacity: 1;
+  filter: none;
+  transform: translate(-50%, -50%) scale(1);
+}
+.world-object__icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(114, 220, 240, .62);
+  border-radius: 50%;
+  color: #a8f4fa;
+  background: radial-gradient(circle, rgba(23, 111, 177, .46), rgba(4, 29, 54, .88));
+  box-shadow: 0 0 14px rgba(75, 201, 233, .32);
+  font-size: 17px;
+}
+.world-object__label {
+  position: absolute;
+  top: 36px;
+  padding: 3px 5px;
+  color: #bdeaf2;
+  background: rgba(4, 25, 43, .82);
+  font: 7px "Consolas", "Courier New", monospace;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.world-object--signal .world-object__icon { border-color: #95eff5; color: #e1ffff; }
+.world-object--relay .world-object__icon {
+  border-color: #ffc573;
+  color: #ffda91;
+  background: radial-gradient(circle, rgba(190, 110, 31, .45), rgba(36, 27, 37, .88));
+  box-shadow: 0 0 16px rgba(255, 171, 71, .35);
+}
+.world-object--hazard .world-object__icon {
+  width: 35px;
+  height: 35px;
+  border-color: rgba(247, 185, 133, .72);
+  color: #ffc28f;
+  background: rgba(75, 49, 48, .82);
+  box-shadow: 0 0 14px rgba(231, 138, 82, .25);
+}
+.world-object--kelp .world-object__icon { border-radius: 45% 45% 60% 45%; color: #9ee0a4; }
+.world-object--wreck .world-object__icon { border-radius: 5px; color: #c3d5df; }
+.world-object--ore .world-object__icon { color: #d5c7ff; border-color: rgba(177, 154, 255, .76); }
+.world-object--sentry .world-object__icon {
+  width: 39px;
+  height: 39px;
+  color: #ff8e83;
+  border-color: #ed8a8b;
+  background: rgba(76, 24, 49, .85);
+  box-shadow: 0 0 17px rgba(241, 97, 110, .42);
+}
+.world-object--ore.is-active .world-object__icon { animation: ore-flash .5s ease-in-out infinite alternate; }
+.world-object--relay.is-revealed .world-object__icon { animation: relay-beacon 1.7s ease-in-out infinite; }
+.play-submarine { left: var(--sub-x, 10%); top: var(--sub-y, 50%); transform: translate(-50%, -50%); }
+.play-submarine.is-protected { animation: hull-blink .18s steps(2, end) infinite; }
+.play-submarine.is-thrusting .play-submarine__wake { opacity: .9; }
+.play-submarine.is-scanning.is-thrusting .play-submarine__wake { opacity: .3; }
+.play-submarine__scan { z-index: 1; }
+.touch-controls { display: none; }
+
+.game-bottom { grid-template-columns: 1fr 1fr 1.15fr; }
+.objective-panel, .puzzle-panel, .radio-panel { min-width: 0; min-height: 124px; }
+.puzzle-panel {
+  position: relative;
+  padding: 16px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(111, 196, 220, .22);
+  background: linear-gradient(145deg, rgba(8, 39, 65, .92), rgba(5, 24, 44, .9));
+}
+.puzzle-panel > .hud-label { display: flex; justify-content: space-between; gap: 6px; }
+#glyph-status { color: #ffca7e; font-size: 7px; }
+.puzzle-hint { min-height: 31px; margin: 10px 0 6px; color: #c5dfe6; font-size: 10px; line-height: 1.5; }
+.symbol-console { display: flex; gap: 5px; margin-bottom: 5px; }
+.glyph-choice {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(112, 186, 212, .3);
+  color: #9abcc9;
+  background: rgba(9, 39, 65, .8);
+  cursor: pointer;
+  font-size: 14px;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+.glyph-choice:hover:not(:disabled) { border-color: #94eaf2; color: white; transform: translateY(-2px); }
+.glyph-choice[aria-pressed="true"] { border-color: #83e7ed; color: #071d31; background: #82e3e9; box-shadow: 0 0 12px rgba(93, 220, 239, .27); }
+.glyph-choice:disabled { cursor: not-allowed; opacity: .36; }
+#selected-glyph { color: #7f9fab; font: 7px "Consolas", "Courier New", monospace; letter-spacing: .1em; }
+.objective-progress i { width: 0; transition: width .3s ease; }
+.radio-message { min-height: 40px; }
+.completion-score { margin: 15px 0; color: #91e8d8; font: 700 11px "Consolas", "Courier New", monospace; letter-spacing: .12em; }
+#victory-screen .completion-score { color: #ffd58a; }
+
+@keyframes current-flow { from { background-position: 0 0; } to { background-position: 30px 0; } }
+@keyframes relay-beacon { 0%, 100% { box-shadow: 0 0 10px rgba(255, 171, 71, .3); } 50% { box-shadow: 0 0 24px rgba(255, 171, 71, .76); } }
+@keyframes ore-flash { from { filter: brightness(.8); } to { filter: brightness(1.7); } }
+@keyframes hull-blink { 50% { opacity: .36; } }
+
+@media (max-width: 850px) {
+  .game-hud { flex-wrap: wrap; gap: 10px 14px; padding: 9px 12px; }
+  .hud-mission { min-width: 130px; }
+  .game-bottom { grid-template-columns: 1fr 1fr; }
+  .radio-panel { grid-column: 1 / -1; }
+  .level-card { min-height: 220px; }
+}
+
+@media (max-width: 620px) {
+  .screen--game { padding: 10px 10px 18px; }
+  .game-layout { gap: 8px; grid-template-rows: auto minmax(340px, 48vh) auto; }
+  .game-hud {
+    display: grid;
+    min-height: 132px;
+    gap: 8px 7px;
+    padding: 10px 52px 10px 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .game-hud .hud-mission { min-width: 0; grid-column: 1 / span 2; }
+  .game-hud .hud-mission h2 { font-size: 10px; }
+  .game-hud .hud-instrument { min-width: 0; }
+  .game-hud .hud-label { font-size: 6px; }
+  .game-hud .hud-instrument b { font-size: 9px; }
+  .game-hud .hud-phase { font-size: 9px !important; }
+  .game-hud .hud-energy .meter { width: 48px; }
+  .game-hud .periscope-readout { padding-left: 4px; }
+  .game-hud .periscope-readout b { font-size: 7px !important; }
+  .game-hud .periscope-readout small { font-size: 5px; }
+  .hud-score b { font-size: 9px; }
+  .game-hud .restart-control, .game-hud > .icon-button:last-child { position: absolute; right: 10px; }
+  .game-hud .restart-control { top: 10px; }
+  .game-hud > .icon-button:last-child { top: 50px; }
+  .game-bottom { grid-template-columns: 1fr; }
+  .game-bottom > aside { min-height: 106px; padding: 12px; }
+  .radio-panel { grid-column: auto; }
+  .puzzle-hint { min-height: 22px; }
+  .gameplay-placeholder { top: 8px; max-width: 72%; padding: 6px 8px; }
+  .gameplay-placeholder p { font-size: 7px; }
+  .gameplay-placeholder small { max-width: none; font-size: 7px; }
+  .play-submarine { transform: translate(-50%, -50%) scale(.82); }
+  .touch-controls {
+    position: absolute;
+    z-index: 8;
+    bottom: 7px;
+    left: 50%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(42px, auto));
+    grid-template-rows: repeat(3, 34px);
+    gap: 4px;
+    padding: 5px;
+    border: 1px solid rgba(103, 191, 220, .24);
+    background: rgba(4, 21, 40, .78);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .3);
+    transform: translateX(-50%);
+    backdrop-filter: blur(5px);
+  }
+  .touch-controls button { min-width: 42px; min-height: 34px; padding: 0 5px; font-size: 8px; }
+  .touch-controls [data-hold="move-up"] { grid-column: 2; grid-row: 1; }
+  .touch-controls [data-hold="move-left"] { grid-column: 1; grid-row: 2; }
+  .touch-controls [data-hold="move-down"] { grid-column: 2; grid-row: 2; }
+  .touch-controls [data-hold="move-right"] { grid-column: 3; grid-row: 2; }
+  .touch-controls [data-hold="aim-left"] { grid-column: 1; grid-row: 3; }
+  .touch-controls .touch-scan { grid-column: 2; grid-row: 3; }
+  .touch-controls [data-hold="aim-right"] { grid-column: 3; grid-row: 3; }
+  .touch-controls .touch-interact { grid-column: 4; grid-row: 2 / span 2; }
+  .level-card { min-height: 220px; padding: 12px; }
+  .level-card__name { font-size: 10px; }
+  .level-card__actions button { font-size: 7px; }
+}
+
+@media (max-width: 370px) {
+  .game-layout { grid-template-rows: auto minmax(330px, 48vh) auto; }
+  .game-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .touch-controls { grid-template-columns: repeat(4, minmax(37px, auto)); }
+  .touch-controls button { min-width: 37px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safe-corridor.is-revealed,
+  .world-object--relay.is-revealed .world-object__icon,
+  .world-object--ore.is-active .world-object__icon,
+  .play-submarine.is-protected { animation: none !important; }
+}

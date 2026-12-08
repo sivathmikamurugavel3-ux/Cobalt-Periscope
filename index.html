@@ -43,9 +43,9 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> AN UNDERSEA PUZZLE ADVENTURE</p>
           <h1 id="game-title">COBALT<br><span>PERISCOPE</span></h1>
           <p class="subtitle">A Journey Beneath the Blue</p>
-          <p class="menu-intro">The deep is full of secrets. Chart a course through forgotten waters, follow the signals, and discover what waits below.</p>
+          <p class="menu-intro">A research crew is stranded somewhere below. Chart a safe course, uncover the relay codes, and bring them home.</p>
           <nav class="menu-actions" aria-label="Main menu">
-            <button class="button button--primary" type="button" data-screen="gameplay">
+            <button class="button button--primary" type="button" data-action="start">
               <span class="button-icon" aria-hidden="true">▶</span> START GAME
             </button>
             <button class="button button--secondary" type="button" data-screen="how-to-play">HOW TO PLAY</button>
@@ -87,28 +87,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> CHOOSE YOUR DESTINATION</p>
           <h2 id="level-title">LEVEL SELECT</h2>
           <p class="panel-lead">Pick a region to begin your expedition.</p>
-          <div class="level-grid">
-            <button class="level-card level-card--available" type="button" data-screen="gameplay">
-              <span class="level-card__number">01</span><span class="level-card__icon" aria-hidden="true">〰</span>
-              <span class="level-card__name">THE BLUE SHELF</span><span class="level-card__detail">SHALLOW WATERS · AVAILABLE</span>
-            </button>
-            <button class="level-card" type="button" disabled>
-              <span class="level-card__number">02</span><span class="level-card__icon" aria-hidden="true">◌</span>
-              <span class="level-card__name">SUNKEN GARDEN</span><span class="level-card__detail">COMING SOON</span>
-            </button>
-            <button class="level-card" type="button" disabled>
-              <span class="level-card__number">03</span><span class="level-card__icon" aria-hidden="true">◇</span>
-              <span class="level-card__name">THE ABYSSAL PLAIN</span><span class="level-card__detail">COMING SOON</span>
-            </button>
-            <button class="level-card" type="button" disabled>
-              <span class="level-card__number">04</span><span class="level-card__icon" aria-hidden="true">✧</span>
-              <span class="level-card__name">GLASS TRENCH</span><span class="level-card__detail">COMING SOON</span>
-            </button>
-            <button class="level-card" type="button" disabled>
-              <span class="level-card__number">05</span><span class="level-card__icon" aria-hidden="true">⌁</span>
-              <span class="level-card__name">THE MIDNIGHT ZONE</span><span class="level-card__detail">COMING SOON</span>
-            </button>
-          </div>
+          <div class="level-grid" id="level-grid" aria-label="Campaign levels"></div>
           <button class="button button--text back-button" type="button" data-screen="main-menu"><span aria-hidden="true">←</span> BACK TO MENU</button>
         </div>
       </section>
@@ -119,10 +98,10 @@
           <h2 id="how-to-title">HOW TO PLAY</h2>
           <p class="panel-lead">A few things to know before you dive in.</p>
           <ul class="guide-list">
-            <li><span class="guide-icon" aria-hidden="true">⌖</span><span><b>Explore carefully</b><small>Use W/S or ↑/↓ to thrust forward and reverse through the seafloor.</small></span></li>
-            <li><span class="guide-icon" aria-hidden="true">◉</span><span><b>Read your instruments</b><small>Your onboard displays help you track the expedition.</small></span></li>
-            <li><span class="guide-icon" aria-hidden="true">⌁</span><span><b>Listen to the radio</b><small>Incoming messages may point you toward your next discovery.</small></span></li>
-            <li><span class="guide-icon" aria-hidden="true">◎</span><span><b>Aim and scan</b><small>Hold A/D or ←/→ to turn the periscope. Press Space to toggle scanning; thrust is reduced while the scanner is active.</small></span></li>
+            <li><span class="guide-icon" aria-hidden="true">⌖</span><span><b>Move the Nautilus</b><small>WASD or the arrow keys move in four directions. Turn scanning off to steer horizontally with A/D or ←/→. On touch screens, hold the directional controls.</small></span></li>
+            <li><span class="guide-icon" aria-hidden="true">◎</span><span><b>Scan and aim</b><small>Press Space to toggle the periscope. While scanning, A/D or ←/→ rotate its beam instead. Sweep the field to reveal hidden glyphs, relays, hazards and safe routes.</small></span></li>
+            <li><span class="guide-icon" aria-hidden="true">◇</span><span><b>Match the relay</b><small>Collect the revealed signal, select its matching glyph, then reach the relay. Keep scanning, align the beam, and press E to activate it.</small></span></li>
+            <li><span class="guide-icon" aria-hidden="true">⌁</span><span><b>Manage your expedition</b><small>Scanning uses energy; it recharges while off. Collisions damage the hull and return you to a safe checkpoint. Press Esc to pause or R to restart a phase.</small></span></li>
           </ul>
           <button class="button button--text back-button" type="button" data-screen="main-menu"><span aria-hidden="true">←</span> BACK TO MENU</button>
         </div>
@@ -131,61 +110,77 @@
       <section class="screen screen--game" id="gameplay" aria-labelledby="mission-title" hidden>
         <div class="game-layout">
           <header class="game-hud">
-            <div class="hud-mission"><span class="hud-label">CURRENT EXPEDITION</span><h2 id="mission-title">THE BLUE SHELF</h2></div>
-            <div class="hud-instrument"><span class="hud-label">DEPTH</span><b>120 <small>m</small></b></div>
-            <div class="hud-instrument"><span class="hud-label">PHASE</span><b class="hud-phase">SIGNAL TRACE</b></div>
-            <div class="hud-instrument"><span class="hud-label">MOVES</span><b class="hud-moves">00</b></div>
-            <div class="hud-instrument"><span class="hud-label">HULL</span><b class="hull-status"><span></span> NOMINAL</b></div>
+            <div class="hud-mission"><span class="hud-label">CURRENT EXPEDITION</span><h2 id="mission-title">SILENT HARBOR</h2></div>
+            <div class="hud-instrument"><span class="hud-label">PHASE</span><b class="hud-phase" id="phase-readout">01 / 05</b></div>
+            <div class="hud-instrument hud-energy"><span class="hud-label">ENERGY</span><b><span id="energy-readout">100</span><small>%</small></b><span class="meter"><i id="energy-meter"></i></span></div>
+            <div class="hud-instrument"><span class="hud-label">HULL</span><b class="hull-status" id="health-readout"><span></span><span id="health-value">3 / 3</span></b></div>
+            <div class="hud-instrument"><span class="hud-label">ACTIONS</span><b class="hud-moves" id="moves-readout">12 / 12</b></div>
             <div class="hud-instrument periscope-readout">
               <span class="hud-label">PERISCOPE</span>
               <b id="periscope-direction">0° · FORWARD</b>
               <small id="periscope-status" role="status" aria-live="polite">STANDBY</small>
             </div>
+            <div class="hud-score"><span class="hud-label">SIGNAL SCORE</span><b id="score-readout">0000</b></div>
+            <button class="icon-button restart-control" type="button" data-action="restart" aria-label="Restart current phase" title="Restart phase (R)">↻</button>
             <button class="icon-button" type="button" data-screen="pause-screen" aria-label="Pause expedition">Ⅱ</button>
           </header>
-          <div class="gameplay-container" aria-label="Gameplay area">
+          <div class="gameplay-container" id="gameplay-area" aria-label="Underwater puzzle field">
             <div class="gameplay-skyline" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="gameplay-placeholder">
               <span class="placeholder-crosshair" aria-hidden="true">+</span>
-              <p>EXPEDITION AREA</p>
-              <small>W/S or ↑/↓ thrust · A/D or ←/→ aim · SPACE scan</small>
+              <p id="field-caption">MISSION BRIEFING</p>
+              <small id="objective-copy">Find the crew's signal and guide them home.</small>
             </div>
-            <div class="play-submarine" id="player-submarine" role="img" aria-label="Nautilus research submarine">
-              <div class="play-submarine__scan" aria-hidden="true">
-                <span class="play-submarine__scan-circle"></span>
-                <span class="play-submarine__scan-beam"></span>
-              </div>
-              <div class="play-submarine__periscope" aria-hidden="true">
-                <span class="play-submarine__periscope-arm"></span>
-                <i class="play-submarine__periscope-eye"></i>
-              </div>
-              <div class="play-submarine__hull" aria-hidden="true">
-                <span class="play-submarine__window"></span>
-                <span class="play-submarine__window"></span>
-                <span class="play-submarine__window"></span>
-                <span class="play-submarine__fin"></span>
-                <span class="play-submarine__wake"></span>
+            <div class="game-world" id="game-world" aria-label="Mission area">
+              <div class="safe-corridor" id="safe-corridor" aria-hidden="true"></div>
+              <div class="world-objects" id="world-objects"></div>
+              <div class="play-submarine" id="player-submarine" role="img" aria-label="Nautilus research submarine">
+                <div class="play-submarine__scan" aria-hidden="true">
+                  <span class="play-submarine__scan-circle"></span>
+                  <span class="play-submarine__scan-beam"></span>
+                </div>
+                <div class="play-submarine__periscope" aria-hidden="true">
+                  <span class="play-submarine__periscope-arm"></span>
+                  <i class="play-submarine__periscope-eye"></i>
+                </div>
+                <div class="play-submarine__hull" aria-hidden="true">
+                  <span class="play-submarine__window"></span>
+                  <span class="play-submarine__window"></span>
+                  <span class="play-submarine__window"></span>
+                  <span class="play-submarine__fin"></span>
+                  <span class="play-submarine__wake"></span>
+                </div>
               </div>
             </div>
-            <div class="touch-controls" role="group" aria-label="Submarine touch controls">
-              <button type="button" data-hold="reverse" aria-label="Reverse thrust">REV</button>
-              <button type="button" data-hold="aim-left" aria-label="Aim periscope left">◀</button>
+            <div class="touch-controls" role="group" aria-label="Submarine controls">
+              <button type="button" data-hold="move-up" aria-label="Move up">↑</button>
+              <button type="button" data-hold="move-left" aria-label="Move left">←</button>
+              <button type="button" data-hold="move-down" aria-label="Move down">↓</button>
+              <button type="button" data-hold="move-right" aria-label="Move right">→</button>
+              <button type="button" data-hold="aim-left" aria-label="Aim periscope left">AIM ◀</button>
               <button type="button" class="touch-scan" aria-label="Toggle periscope scan" aria-pressed="false">SCAN</button>
-              <button type="button" data-hold="aim-right" aria-label="Aim periscope right">▶</button>
-              <button type="button" data-hold="forward" aria-label="Forward thrust">THRUST</button>
+              <button type="button" data-hold="aim-right" aria-label="Aim periscope right">▶ AIM</button>
+              <button type="button" class="touch-interact" aria-label="Interact with nearby signal or relay">E · USE</button>
             </div>
             <div class="gameplay-seafloor" aria-hidden="true"></div>
           </div>
           <div class="game-bottom">
             <aside class="objective-panel" aria-labelledby="objective-title">
               <p class="hud-label" id="objective-title">MISSION OBJECTIVE</p>
-              <p>Investigate the unusual sonar signal.</p>
-              <span class="objective-progress"><i></i></span><small>0 / 3 CLUES FOUND</small>
+              <p id="mission-objective">Sweep the water to locate the crew's signal.</p>
+              <span class="objective-progress"><i id="objective-progress-bar"></i></span>
+              <small id="objective-progress-label">PHASE 1 OF 5</small>
+            </aside>
+            <aside class="puzzle-panel" aria-labelledby="puzzle-title">
+              <p class="hud-label" id="puzzle-title">RELAY TUNER <span id="glyph-status">SIGNAL UNKNOWN</span></p>
+              <p class="puzzle-hint" id="puzzle-hint">Scan the signal echo to reveal its glyph.</p>
+              <div class="symbol-console" id="symbol-console" role="group" aria-label="Choose a relay glyph"></div>
+              <small id="selected-glyph">NO GLYPH SELECTED</small>
             </aside>
             <aside class="radio-panel" aria-labelledby="radio-title" aria-live="polite">
               <div class="radio-heading"><span class="radio-indicator"></span><p class="hud-label" id="radio-title">INCOMING TRANSMISSION</p></div>
-              <p class="radio-message">“Nautilus, this is Control. We’re picking up a curious signal just beyond the shelf. Take a look and keep us posted.”</p>
-              <span class="radio-source">— CONTROL <span>·</span> 00:01</span>
+              <p class="radio-message" id="radio-message">“Nautilus, Control here. Sweep slowly; we’ll guide you toward the crew.”</p>
+              <span class="radio-source" id="radio-source">— CONTROL <span>·</span> LIVE</span>
             </aside>
           </div>
         </div>
@@ -196,17 +191,42 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> EXPEDITION ON HOLD</p>
           <h2 id="pause-title">PAUSED</h2>
           <p class="panel-lead">Take a moment, captain.</p>
-          <button class="button button--primary" type="button" data-screen="gameplay">RESUME EXPEDITION</button>
+          <button class="button button--primary" type="button" data-action="resume">RESUME EXPEDITION</button>
+          <button class="button button--secondary" type="button" data-action="restart">RESTART PHASE</button>
+          <button class="button button--text" type="button" data-screen="level-select">LEVEL SELECT</button>
+          <button class="button button--text" type="button" data-screen="main-menu">RETURN TO MENU</button>
+        </div>
+      </section>
+
+      <section class="screen screen--overlay" id="phase-clear-screen" aria-labelledby="phase-clear-title" hidden>
+        <div class="overlay-card">
+          <p class="eyebrow"><span class="eyebrow-line"></span> RELAY SYNCHRONIZED</p>
+          <h2 id="phase-clear-title">SIGNAL<br>RESTORED.</h2>
+          <p class="panel-lead" id="phase-clear-copy">A safe route is opening ahead.</p>
+          <p class="completion-score" id="phase-clear-score"></p>
+          <button class="button button--primary" type="button" data-action="next-phase">CONTINUE EXPEDITION</button>
+          <button class="button button--text" type="button" data-action="replay-phase">REPLAY THIS PHASE</button>
+        </div>
+      </section>
+
+      <section class="screen screen--overlay" id="level-complete-screen" aria-labelledby="level-complete-title" hidden>
+        <div class="overlay-card">
+          <p class="eyebrow"><span class="eyebrow-line"></span> REGION SECURED</p>
+          <h2 id="level-complete-title">EXPEDITION<br>COMPLETE.</h2>
+          <p class="panel-lead" id="level-complete-copy">The relay network is online. A new region is ready to explore.</p>
+          <button class="button button--primary" type="button" data-action="next-level">NEXT REGION</button>
+          <button class="button button--secondary" type="button" data-screen="level-select">LEVEL SELECT</button>
           <button class="button button--text" type="button" data-screen="main-menu">RETURN TO MENU</button>
         </div>
       </section>
 
       <section class="screen screen--overlay" id="victory-screen" aria-labelledby="victory-title" hidden>
         <div class="overlay-card">
-          <p class="eyebrow"><span class="eyebrow-line"></span> EXPEDITION COMPLETE</p>
-          <h2 id="victory-title">WELL<br>DISCOVERED.</h2>
-          <p class="panel-lead">The ocean has shared one of its secrets.</p>
-          <button class="button button--primary" type="button" data-screen="level-select">CONTINUE EXPLORING</button>
+          <p class="eyebrow"><span class="eyebrow-line"></span> CREW RESCUED · ALL 25 PHASES COMPLETE</p>
+          <h2 id="victory-title">HOME<br>FROM THE DEEP.</h2>
+          <p class="panel-lead">Every relay is online. The stranded research crew is safely aboard the Nautilus.</p>
+          <p class="completion-score" id="final-score"></p>
+          <button class="button button--primary" type="button" data-screen="level-select">REPLAY A REGION</button>
           <button class="button button--text" type="button" data-screen="main-menu">RETURN TO MENU</button>
         </div>
       </section>
